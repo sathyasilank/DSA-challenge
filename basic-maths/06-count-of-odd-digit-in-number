@@ -1,1 +1,87 @@
+Count the Number of Odd Digits
+Difficulty: Easy | Pattern: Basic Maths / Number Manipulation | Day: 1
 
+Problem (in my words)
+Given an integer n, count how many odd digits are present in the number and print the total count.
+
+Pattern clue
+Modulo + Conditional checking → extract each digit using % 10 and check whether it is odd using % 2 != 0.
+
+Brute force
+Convert the number into a string and iterate through each character. Check whether each digit is odd and increment the count.
+
+Time: O(d) | Space: O(d)
+
+Optimal approach
+1. Initialize count = 0 to store the number of odd digits.
+2. Get an integer input n from the user.
+3. Run a while loop until n becomes 0.
+4. Inside the loop:
+   - Extract the last digit using rem = n % 10.
+   - Check whether the digit is odd using rem % 2 != 0.
+   - If the condition is true, increment count.
+   - Remove the last digit using n = n / 10.
+5. Repeat until all digits are processed.
+6. Print the total number of odd digits.
+
+Code
+#include<stdio.h>
+
+int main()
+{
+    int n, rem, count = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    while(n != 0)
+    {
+        rem = n % 10;
+
+        if(rem % 2 != 0) {
+            count++;
+        }
+
+        n = n / 10;
+    }
+
+    printf("Number of odd digits = %d", count);
+
+    return 0;
+}
+
+Complexity
+- Time: O(log₁₀ N) – The loop executes once for every digit in the number.
+- Space: O(1) – Only three integer variables (n, rem, and count) are used.
+
+Dry run: n = 12345
+Initially:
+- n = 12345
+- count = 0
+Iteration	n	rem = n % 10	Odd or Even?	count
+1	12345	5	Odd	1
+2	1234	4	Even	1
+3	123	3	Odd	2
+4	12	2	Even	2
+5	1	1	Odd	3
+After the fifth iteration, n = 0, so the loop terminates.
+
+Final output:
+Enter a number: 12345
+Number of odd digits = 3
+
+Edge cases
+- Zero: 0 → 0 odd digits.
+- All odd digits: 13579 → 5.
+- All even digits: 2468 → 0.
+- Mixed digits: 123456 → 3.
+- Single odd digit: 7 → 1.
+
+Mistakes and takeaway
+- Mistake: Using rem % 2 == 0 instead of rem % 2 != 0 would count even digits.
+- Takeaway: % 10 extracts the last digit, / 10 removes the last digit, and % 2 != 0 checks whether a digit is odd.
+
+Note: Your current code also handles negative numbers correctly for counting odd digits, but it does not count zero as an odd digit (which is correct).
+
+Revise on:
+27-12-2026
